@@ -1,25 +1,127 @@
-# Sentiment Analysis App Using Machine Learning
+# 💬 Sentiment Analysis App Using ML - Review Sentiment Classifier
 
-This is a machine learning-based sentiment analysis web application built using **Streamlit**. The app allows users to input text reviews and classifies the sentiment as either **Positive** or **Negative**. The sentiment classification is powered by a pre-trained machine learning model.
+[![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B.svg)](https://streamlit.io/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML%20Model-F7931E.svg)](https://scikit-learn.org/)
+[![NLTK](https://img.shields.io/badge/NLTK-NLP-008080.svg)](https://www.nltk.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Features
+**Sentiment Analysis App Using ML** is a machine learning-based web application built with **Streamlit** that classifies user-entered text reviews as **Positive** or **Negative**. The app is powered by a pretrained model and vectorizer, with all text preprocessing handled by an NLTK-based pipeline.
 
-- **Text Input**: Enter your review or feedback text in the provided input field.
-- **Sentiment Prediction**: The app predicts if the sentiment of the review is **Positive** or **Negative**.
-- **Machine Learning Model**: The app uses a pre-trained model and vectorizer for text processing and sentiment classification.
-- **Natural Language Processing**: The application utilizes NLP techniques for tokenization, stopword removal, and other preprocessing tasks using **NLTK** (Natural Language Toolkit).
+---
 
-## Technologies Used
+## ✨ Key Features
 
-- **Streamlit**: A Python framework for building interactive web apps.
-- **Pickle**: For serializing and loading machine learning models and vectorizers.
-- **NLTK (Natural Language Toolkit)**: For text preprocessing such as tokenization, stopword removal, and lemmatization.
-- **Scikit-learn**: For machine learning model training and prediction.
+### 🎯 1. Sentiment Prediction
+- Classifies any entered review as **Positive** or **Negative** with a single click.
+- Loads the pretrained classifier and vectorizer from `model.pkl` and `vectorizer.pkl`.
 
-## Installation
+### ⚡ 2. NLP Text Preprocessing
+- Lowercases input and removes special characters using regex.
+- Tokenizes text, removes English stopwords, and applies **PorterStemmer** stemming.
 
-1. **Clone the repository**:
+### 🔍 3. Pretrained Model & Vectorizer
+- Serialized model and vectorizer loaded via Python's `pickle` module.
+- Enables instant predictions without retraining.
 
-   ```bash
-   git clone https://github.com/your-username/sentiment-analysis-app.git
-   cd sentiment-analysis-app
+### 📊 4. Streamlit Interface
+- Simple text input field and a "Predict" button for easy interaction.
+- Displays the entered review and the predicted sentiment inline.
+
+### 🧪 5. Dev Container Support
+- Includes a `.devcontainer` configuration for GitHub Codespaces and VS Code.
+- Automatically installs requirements and launches the Streamlit server on port 8501.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+graph TD
+    A[User Review Text] --> B[NLTK Preprocessing Pipeline]
+    B --> C[Vectorizer - vectorizer.pkl]
+    C --> D[ML Model - model.pkl]
+    D --> E[Sentiment Prediction]
+    E --> F[Streamlit Web Interface]
+    F --> G[Positive or Negative Result]
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend / Core
+- **Machine Learning**: scikit-learn
+- **Programming Language**: Python 3.11
+
+### Data & Processing
+- **NLP**: NLTK (tokenization, stopwords, PorterStemmer)
+- **Model Persistence**: pickle
+
+### Frontend / Interface
+- **Web Framework**: Streamlit
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- **Python**: 3.x
+
+### 1. Repository Setup
+```bash
+git clone https://github.com/MarwanAbdellah/Sentiment-Analysis-App-using-ML.git
+cd Sentiment-Analysis-App-using-ML
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the App
+```bash
+streamlit run app.py
+```
+
+Alternatively, open the repository in a **Dev Container** (GitHub Codespaces or VS Code) and the app will launch automatically on port 8501.
+
+---
+
+## 🧪 Testing & Verification
+
+There are no automated tests in this repository. To verify the app:
+
+- Launch the Streamlit app and confirm the model and vectorizer load without errors.
+- Enter a sample review (e.g., "This product is amazing!") and click "Predict".
+- Confirm the result correctly shows whether the sentiment is **Positive** or **Negative**.
+
+---
+
+## 📁 Project Structure
+
+```text
+Sentiment-Analysis-App-using-ML/
+├── app.py                          # Streamlit web application
+├── helper.py                       # NLTK text preprocessing pipeline
+├── model.pkl                       # Pretrained sentiment classifier
+├── vectorizer.pkl                  # Pretrained text vectorizer
+├── requirements.txt                # Python dependencies
+├── .devcontainer/
+│   └── devcontainer.json           # Dev container / Codespaces configuration
+└── README.md
+```
+
+---
+
+## 👤 Author
+
+**Marwan Abdellah**
+- **GitHub**: [@MarwanAbdellah](https://github.com/MarwanAbdellah)
+- **LinkedIn**: [Marwan Abdellah](https://www.linkedin.com/in/marwan-abdellah/)
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
