@@ -88,6 +88,12 @@ Alternatively, open the repository in a **Dev Container** (GitHub Codespaces or 
 
 ---
 
+## 📈 Results
+
+> **Note:** Scores were not recorded when this model was trained, so there is no accuracy or F1 to report. The training code and data are not in this repository, so the saved model has not been evaluated.
+
+---
+
 ## 🧪 Testing & Verification
 
 There are no automated tests in this repository. To verify the app:
